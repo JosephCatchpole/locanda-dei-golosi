@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu – La Locanda dei Golosi, Foggia</title>
+<meta name="description" content="Il menu della Locanda dei Golosi: pizze napoletane contemporanee, pizze speciali, fritti, dolci e bibite.">
+<link rel="icon" href="img/pizza-hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Caveat+Brush&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2F6AA3}a:hover{color:#1D4E7E}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}}
+.up{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.wob{animation:wob 4s ease-in-out infinite;display:inline-block}
+.row{transition:background .2s,transform .2s}
+.row:hover{background:#EEF4FA;transform:translateX(4px)}
+.row img{transition:transform .35s}
+.row:hover img{transform:scale(1.12) rotate(-3deg)}
+.tab{transition:background .2s,color .2s,transform .15s}
+.tab:active{transform:scale(.96)}
+.search:focus{outline:none;border-color:#2F6AA3;box-shadow:0 0 0 4px #DCE9F6}
+@keyframes pop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.04) rotate(1deg)}100%{transform:none}}
+@keyframes burst{0%{transform:scale(0);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both}.burst{animation:burst .7s ease-out both}.fade{animation:fade .25s both}
+.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media (max-width:600px){.navnum{display:none!important}.navbar{flex-wrap:nowrap!important;padding:10px 16px!important}.row{gap:12px!important}.thumb{flex-basis:46px!important;width:46px!important;height:46px!important;font-size:18px!important}.plus{display:none}.price{padding:4px 10px!important;font-size:14px!important}}
+@media (prefers-reduced-motion:reduce){.up,.wob,.pop,.burst,.fade{animation:none}.row,.row img,.tab{transition:none}}
+</style>
+</head>
+<body>
+<div style="background: #FFFFFF; color: #13263A; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+
+<!-- NAV -->
+<header style="background: #FFFFFF; border-bottom: 1px solid #D9E6F2">
+<nav class="navbar" style="max-width: 1100px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="text-decoration: none; color: #13263A; display: flex; flex-direction: column; line-height: 1.1">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">La Locanda dei Golosi</span>
+<span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2F6AA3; font-weight: 600">Verace napoletana · Foggia</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="color: #13263A; text-decoration: none">← Home</a>
+<a href="tel:+393271431919" style="background: #2F6AA3; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-weight: 600; white-space: nowrap">Prenota<span class="navnum">: 327 143 1919</span></a>
+</div>
+</nav>
+</header>
+
+<!-- TESTATA -->
+<section style="max-width: 1100px; margin: 0 auto; padding: 56px 24px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span class="wob" style="align-self: flex-start; font-family: 'Caveat Brush', cursive; font-size: 26px; color: #4F86BE">#locandadeigolosi</span>
+<h1 class="up" style="margin: 0; font-size: clamp(52px, 8vw, 104px); line-height: 0.9; font-weight: 800; letter-spacing: -0.04em">Il menu</h1>
+</div>
+<p class="up" style="margin: 0; max-width: 380px; color: #3E5368; animation-delay: .1s">Pizza napoletana contemporanea, impasto a biga. Scegli una categoria o cerca un ingrediente.</p>
+</section>
+<!-- BARRA CATEGORIE -->
+<div style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.95); border-bottom: 1px solid #D9E6F2">
+<div style="max-width: 1100px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<div id="tabs" class="tabs" role="tablist" style="display: flex; gap: 8px; overflow-x: auto; flex: 1 1 520px; min-width: 0; padding: 2px"></div>
+<label style="flex: 0 1 260px; min-width: 200px; position: relative; display: block">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Cerca nel menu</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52677D" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 14px; top: 13px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="search" class="search" type="search" placeholder="Cerca: bufala, pistacchio…" style="width: 100%; box-sizing: border-box; border: 1.5px solid #D9E6F2; border-radius: 999px; padding: 11px 16px 11px 40px; font: 500 15px Inter, sans-serif; color: #13263A; background: #FFFFFF; min-height: 44px">
+</label>
+</div>
+</div>
+<main style="max-width: 1100px; margin: 0 auto; padding: 32px 24px 96px">
+<div id="week" class="up" style="background: #4F86BE; color: #FFFFFF; border-radius: 20px; padding: 22px 26px; margin-bottom: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">Questa settimana</span>
+<span style="font-weight: 600">[PIZZA SETTIMANA 1] · [€]</span>
+<span style="font-weight: 600">[PIZZA SETTIMANA 2] · [€]</span>
+</div>
+<section id="panel"></section>
+<p style="margin: 48px 0 0; font-size: 14px; color: #52677D">Altre birre secondo disponibilità. Data la varietà di prodotti trattati, possono essere presenti allergeni: chiedi al personale.</p>
+</main>
+<div id="modal"></div>
+
+<!-- FOOTER -->
+<footer style="background: #1D4E7E; color: #DCE9F6">
+<div style="max-width: 1100px; margin: 0 auto; padding: 36px 24px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px">
+<span>Viale Cristoforo Colombo 24/G, Foggia · Mar–Dom 20:00–24:00</span>
+<span style="font-family: 'Caveat Brush', cursive; font-size: 24px; color: #FFFFFF">#locandadeigolosi</span>
+<a href="tel:+393271431919" style="color: #FFFFFF; font-weight: 600">Prenota: 327 143 1919</a>
+</div>
+</footer>
+</div>
+
+<script>
+(function(){
+const F = { bresaola: 'img/bresaola-datterino.jpg', patatine: 'img/patatine.jpg', dolce: 'img/dolce-semifreddo.jpg' };
+const D = {
+pizze: { title: 'Le pizze', sub: 'Le classiche napoletane', items: [
+['Marinara','pomodoro, olio all’aglio, origano, basilico','4,00'],
+['Margherita','pomodoro, fior di latte, basilico, olio','4,50'],
+['Capricciosa','pomodoro, fior di latte, basilico, olio, funghi, prosciutto cotto, carciofi, olive','6,50'],
+['Diavola','pomodoro, fior di latte, basilico, olio, salsiccia piccante','5,50'],
+['Crudo','pomodoro, fior di latte, basilico, olio, prosciutto crudo di Parma','6,50'],
+['Quattro formaggi','fior di latte, cacio, gorgonzola, grana in cottura','7,00'],
+['Bufala','pomodoro, bufala, basilico','6,50'],
+['Ortolana','pomodoro, fior di latte, basilico, olio, melanzane, peperoni, zucchine','6,00'],
+['Prosciutto e funghi','pomodoro, fior di latte, basilico, olio, prosciutto cotto, funghi freschi','6,50'],
+['Cotto','pomodoro, fior di latte, basilico, olio, prosciutto cotto','5,50'],
+['La Locanda dei Golosi','mozzarella, salsiccia fresca, friarielli napoletani','6,50',null,true],
+['Cacio e salsiccia fresca','pomodoro, fior di latte, basilico, olio, cacio, salsiccia fresca','7,50'],
+['Boscaiola','pomodoro, fior di latte, basilico, olio, salsiccia fresca, melanzane, funghi','7,50'],
+['Salsiccia piccante e gorgonzola','pomodoro, fior di latte, salsiccia piccante, gorgonzola, basilico','7,00'],
+['Wurstel','pomodoro, fior di latte, basilico, olio, wurstel','5,50'],
+['Norcina','pomodoro, mozzarella, salsiccia di Norcia, basilico','6,50'],
+['Dr Acquaviva','pomodoro, bufala, cacio, basilico','7,00'],
+['Porcini','pomodoro, bufala, porcini, basilico','7,00'],
+['Porcini e salsiccia di Norcia','pomodoro, fior di latte, basilico, porcini, salsiccia di Norcia','8,00'],
+['Bufala affumicata','pomodoro, fior di latte, bufala affumicata, basilico','6,50'],
+['Mortadella e rucola fritta','pomodoro, fior di latte, mortadella, rucola fritta','7,00'],
+['Cacio, speck e rucola','fior di latte, cacio, speck, rucola, basilico','7,00']]},
+speciali: { title: 'Pizze speciali', sub: 'Le golose della Locanda', items: [
+['Polpettina','fior di latte, granella di pistacchio, polpettine, stracciatella, basilico','10,00',null,true],
+['Cracco','pomodoro, mozzarella, basilico, pesto, pomodori secchi, salsiccia di Norcia','8,50'],
+['Borghese','pomodoro, mozzarella, basilico, stracciatella, pomodori secchi','7,50'],
+['Colonna','pomodoro, mozzarella, basilico, burrata, pomodori secchi','7,50'],
+['Puglisi','pomodoro, mozzarella, basilico, stracciatella, salsiccia di Norcia','8,50'],
+['Mortadella e burrata','fior di latte, mortadella, burrata, granella di pistacchio','8,50'],
+['Guanciale','pomodoro, fior di latte, guanciale, rucola fritta','7,50'],
+['Bresaola e datterino giallo','pomodoro, fior di latte, datterino giallo, bresaola, basilico','8,00',F.bresaola],
+['Shock','fior di latte, datterino giallo, gorgonzola, basilico','7,50'],
+['Marinara 2.0','vellutata di datterini gialli, basilico, origano','5,00'],
+['Crudo e datterino rosso','fior di latte, datterino rosso, crudo di Parma, basilico','8,00']]},
+fritti: { title: 'Fritti', sub: 'Per cominciare', items: [
+['Patatine fritte','chips','2,50',F.patatine],['Olive ascolane','6 pezzi','3,00'],['Crocchette','5 pezzi','2,50'],['Verdurine pastellate','','4,00']]},
+dolci: { title: 'Per finire', sub: 'Dolci e digestivi', items: [
+['Dolci della casa','semifreddi e dolci al bicchiere','[€]',F.dolce],['Limoncello della casa','','[€]']]},
+bibite: { title: 'Bibite e birre', sub: 'Da bere', items: [
+['Coca-Cola, Fanta, Sprite, Coca-Cola Zero','','2,50'],['Birra Peroni, Beck’s, Heineken, Ichnusa','66 cl','3,00'],['Birra Peroni','33 cl','1,50'],['Kloster rossa','66 cl','6,00'],['Birra artigianale Montalto','50 cl','6,00']]}
+};
+const T = {
+'Marinara':['La più antica di Napoli: niente formaggio, solo pomodoro, aglio e origano. Semplice, profumata, leggerissima.','perfetta per sentire il sapore puro del nostro impasto.'],
+'Margherita':['La regina: pomodoro, fior di latte e basilico su un cornicione alto e soffice.','perfetta la prima volta da noi, è il modo migliore per giudicare una pizzeria.'],
+'Capricciosa':['Ricca e generosa: funghi, cotto, carciofi e olive, un po’ di tutto in ogni morso.','perfetta per chi non sa mai decidersi.'],
+'Diavola':['Pomodoro, fior di latte e salsiccia piccante per chi ama il gusto deciso.','perfetta con una birra bella fresca.'],
+'Crudo':['Il crudo di Parma, dolce e sapido, sulla base classica.','perfetta per chi ama i sapori semplici ma di qualità.'],
+'Quattro formaggi':['Bianca e cremosa: fior di latte, cacio, gorgonzola e grana fusi insieme in cottura.','perfetta per gli amanti del formaggio che rinunciano volentieri al pomodoro.'],
+'Bufala':['Pomodoro, mozzarella di bufala e basilico: la margherita nella sua versione più ricca.','perfetta per chi cerca freschezza e cremosità.'],
+'Ortolana':['Melanzane, peperoni e zucchine sulla base rossa: tutto l’orto in una pizza.','perfetta per chi mangia vegetariano.'],
+'Prosciutto e funghi':['Un classico intramontabile: prosciutto cotto e funghi freschi.','perfetta per chi vuole andare sul sicuro.'],
+'Cotto':['Pomodoro, fior di latte e prosciutto cotto. Semplice e sempre buona.','perfetta per i più piccoli.'],
+'La Locanda dei Golosi':['La pizza che porta il nostro nome: mozzarella, salsiccia fresca e friarielli napoletani, un omaggio alla Campania.','perfetta se vuoi assaggiare la nostra pizza simbolo.'],
+'Cacio e salsiccia fresca':['La sapidità del cacio incontra la salsiccia fresca.','perfetta per chi ha fame vera.'],
+'Boscaiola':['Salsiccia fresca, melanzane e funghi: sapori di bosco e di casa.','perfetta nelle serate d’autunno e d’inverno.'],
+'Salsiccia piccante e gorgonzola':['Il piccante della salsiccia addolcito dalla cremosità del gorgonzola.','perfetta per chi ama i contrasti.'],
+'Wurstel':['Pomodoro, fior di latte e wurstel: la pizza dei bambini, e non solo.','perfetta per i più piccoli.'],
+'Norcina':['Salsiccia di Norcia, saporita e profumata, su base rossa.','perfetta per chi ama i salumi di qualità.'],
+'Dr Acquaviva':['Bufala e cacio su base di pomodoro: due formaggi, due anime.','perfetta per chi non rinuncia mai al formaggio.'],
+'Porcini':['Funghi porcini e bufala: un abbinamento elegante e profumato.','perfetta per gli amanti dei funghi.'],
+'Porcini e salsiccia di Norcia':['Porcini e salsiccia di Norcia: una delle pizze più saporite del menu.','perfetta con un calice di rosso.'],
+'Bufala affumicata':['La bufala affumicata dà carattere alla base classica.','perfetta per chi vuole qualcosa di diverso dalla solita margherita.'],
+'Mortadella e rucola fritta':['Mortadella morbida e rucola fritta croccante.','perfetta per chi ama giocare con le consistenze.'],
+'Cacio, speck e rucola':['Bianca, con cacio, speck e rucola fresca.','perfetta per chi preferisce le pizze senza pomodoro.'],
+'Polpettina':['La più golosa del menu: polpettine, stracciatella e granella di pistacchio su fior di latte.','perfetta quando hai voglia di esagerare.'],
+'Cracco':['Pesto, pomodori secchi e salsiccia di Norcia: intensa e mediterranea.','perfetta per chi ama i sapori forti.'],
+'Borghese':['Stracciatella fresca e pomodori secchi: crema e dolcezza.','perfetta per chi ama i latticini freschi.'],
+'Colonna':['Burrata e pomodori secchi: semplice e cremosissima.','perfetta per gli amanti della burrata.'],
+'Puglisi':['Stracciatella e salsiccia di Norcia: morbida e saporita.','perfetta per chi vuole un po’ di Puglia nella pizza.'],
+'Mortadella e burrata':['Mortadella, burrata e granella di pistacchio: un grande classico della pizza contemporanea.','perfetta se assaggi la pizza contemporanea per la prima volta.'],
+'Guanciale':['Guanciale e rucola fritta croccante su base classica.','perfetta con una birra rossa.'],
+'Bresaola e datterino giallo':['Bresaola e datterini gialli, dolci e freschi: leggera ma piena di gusto.','perfetta per chi vuole qualcosa di più leggero.'],
+'Shock':['Bianca con datterino giallo e gorgonzola: dolce e deciso nello stesso morso.','perfetta per chi ama osare.'],
+'Marinara 2.0':['La marinara rivisitata: vellutata di datterini gialli, basilico e origano.','perfetta da dividere al centro del tavolo.'],
+'Crudo e datterino rosso':['Crudo di Parma e datterino rosso su fior di latte: fresca ed estiva.','perfetta nelle sere d’estate.'],
+'Patatine fritte':['Patatine a chips, croccanti e dorate.','perfette da sgranocchiare mentre aspetti la pizza.'],
+'Olive ascolane':['Sei olive ripiene, impanate e fritte.','perfette da dividere come antipasto.'],
+'Crocchette':['Cinque crocchette di patate dorate.','perfette per i bambini.'],
+'Verdurine pastellate':['Verdure in pastella leggera e croccante.','perfette come antipasto per tutto il tavolo.'],
+'Dolci della casa':['Semifreddi e dolci al bicchiere: il finale che tanti clienti ricordano nelle recensioni.','perfetti per chiudere la serata in dolcezza.'],
+'Limoncello della casa':['Il nostro limoncello, servito freddo.','perfetto dopo la pizza.']
+};
+const PH = {'Marinara':['img/stock-rustica.jpg',true],
+'Margherita':['img/stock-marg.jpg',true],
+'Capricciosa':['img/stock-prosfunghi.jpg',true],
+'Diavola':['img/stock-salame.jpg',true],
+'Crudo':['img/stock-crudoburrata.jpg',true],
+'Quattro formaggi':['img/stock-formaggi.jpg',true],
+'Bufala':['img/stock-bufala.jpg',true],
+'Ortolana':['img/stock-verdure.jpg',true],
+'Prosciutto e funghi':['img/stock-funghi.jpg',true],
+'Cotto':['img/stock-prosfunghi.jpg',true],
+'La Locanda dei Golosi':['img/stock-basilico.jpg',true],
+'Cacio e salsiccia fresca':['img/stock-basilico.jpg',true],
+'Boscaiola':['img/stock-funghi2.jpg',true],
+'Salsiccia piccante e gorgonzola':['img/stock-diavola.jpg',true],
+'Wurstel':['img/stock-rustica.jpg',true],
+'Norcina':['img/stock-salame.jpg',true],
+'Dr Acquaviva':['img/stock-bufala.jpg',true],
+'Porcini':['img/stock-funghi.jpg',true],
+'Porcini e salsiccia di Norcia':['img/stock-funghi2.jpg',true],
+'Bufala affumicata':['img/stock-stracciatella.jpg',true],
+'Mortadella e rucola fritta':['img/stock-basilico.jpg',true],
+'Cacio, speck e rucola':['img/stock-bianca2.jpg',true],
+'Polpettina':['img/stock-stracciatella.jpg',true],
+'Cracco':['img/stock-verdure2.jpg',true],
+'Borghese':['img/stock-stracciatella.jpg',true],
+'Colonna':['img/stock-crudoburrata.jpg',true],
+'Puglisi':['img/stock-salame.jpg',true],
+'Mortadella e burrata':['img/stock-crudoburrata.jpg',true],
+'Guanciale':['img/stock-basilico.jpg',true],
+'Bresaola e datterino giallo':['img/bresaola-datterino.jpg',false],
+'Shock':['img/stock-formaggi.jpg',true],
+'Marinara 2.0':['img/stock-rustica.jpg',true],
+'Crudo e datterino rosso':['img/pizze-banco.jpg',false],
+'Patatine fritte':['img/patatine.jpg',false],
+'Olive ascolane':['img/stock-crocchette.jpg',true],
+'Crocchette':['img/stock-crocchette.jpg',true],
+'Verdurine pastellate':['img/stock-tempura.jpg',true],
+'Dolci della casa':['img/dolce-semifreddo.jpg',false],
+'Limoncello della casa':['img/stock-limoncello.jpg',true],
+'Birra Peroni, Beck’s, Heineken, Ichnusa':['img/stock-birra.jpg',true],
+'Birra Peroni':['img/stock-birra.jpg',true],
+'Kloster rossa':['img/stock-birra.jpg',true],
+'Birra artigianale Montalto':['img/stock-birra.jpg',true]};
+
+const order = [['pizze','Pizze'],['speciali','Speciali'],['fritti','Fritti'],['dolci','Dolci'],['bibite','Bibite']];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat = 'pizze', q = '';
+const full = (x, catLabel) => { const t = T[x[0]] || ['Da gustare insieme alla tua pizza.', 'perfetta con la pizza.']; const ing = (catLabel === 'Bibite' || !x[1] || /^\d|chips|pezzi|cl$/.test(x[1])) ? [] : x[1].split(', '); const ph = PH[x[0]] || [x[3] || '', false]; return { n: x[0], i: x[1], cat: catLabel, p: String(x[2]).replace('[€]', '—'), foto: ph[0], stock: !!ph[1], top: !!x[4], ini: x[0].charAt(0), desc: t[0], tip: t[1].charAt(0).toUpperCase() + t[1].slice(1), ing }; };
+let current = [];
+function rowHTML(it, k){
+  const thumb = it.foto ? `<span class="thumb" style="flex:0 0 60px;width:60px;height:60px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 0 0 3px #DCE9F6"><img src="${esc(it.foto)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>`
+    : `<span class="thumb" aria-hidden="true" style="flex:0 0 60px;width:60px;height:60px;border-radius:50%;background:#EEF4FA;color:#4F86BE;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px">${esc(it.ini)}</span>`;
+  const top = it.top ? `<span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#4F86BE;padding:2px 8px;border-radius:999px">top</span>` : '';
+  return `<button type="button" class="row up" data-k="${k}" aria-label="Dettagli: ${esc(it.n)}" style="display:flex;align-items:center;gap:16px;padding:14px 12px;margin:0 -12px;border:0;border-bottom:1px solid #E6EEF6;border-radius:14px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;width:calc(100% + 24px);animation-delay:${Math.min(k,14)*0.035}s">${thumb}<div style="flex:1;min-width:0"><div style="display:flex;align-items:baseline;gap:8px"><strong style="font-weight:600;font-size:18px">${esc(it.n)}</strong>${top}</div><div style="font-size:14px;line-height:1.45;color:#52677D">${esc(it.i)}</div></div><span class="price" style="flex:0 0 auto;font-weight:700;color:#1D4E7E;background:#EEF4FA;padding:6px 12px;border-radius:999px;font-size:15px;white-space:nowrap">€ ${esc(it.p)}</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F86BE" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto"><path d="M12 5v14M5 12h14"></path></svg></button>`;
+}
+function render(){
+  const ql = q.trim().toLowerCase();
+  document.getElementById('tabs').innerHTML = order.map(([k,label]) => { const on = !ql && cat === k; return `<button type="button" role="tab" aria-selected="${on}" class="tab" data-cat="${k}" style="flex:0 0 auto;border:0;cursor:pointer;background:${on?'#2F6AA3':'#EEF4FA'};color:${on?'#fff':'#1D4E7E'};font:600 15px Inter,sans-serif;padding:12px 18px;border-radius:999px;min-height:44px">${label} <span style="opacity:${on?.75:.6};font-weight:500">${D[k].items.length}</span></button>`; }).join('');
+  let title, sub;
+  if (ql) { current = []; order.forEach(([k,label]) => D[k].items.forEach(x => { if ((x[0]+' '+x[1]).toLowerCase().includes(ql)) current.push(full(x,label)); })); title = 'Risultati'; sub = current.length + ' per “' + q.trim() + '”'; }
+  else { const lab = order.find(o => o[0]===cat)[1]; current = D[cat].items.map(x => full(x, lab)); title = D[cat].title; sub = D[cat].sub; }
+  document.getElementById('week').style.display = (!ql && (cat==='pizze'||cat==='speciali')) ? 'flex' : 'none';
+  document.getElementById('panel').innerHTML = `<div class="up" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:12px"><h2 style="margin:0;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em">${esc(title)}</h2><span style="font-size:15px;color:#52677D">${esc(sub)}</span></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));column-gap:32px">${current.map(rowHTML).join('')}</div>` + (ql && !current.length ? '<p class="up" style="margin:24px 0 0;color:#52677D">Nessun piatto trovato. Prova con un altro ingrediente.</p>' : '');
+}
+let lastFocus = null;
+function openModal(it){
+  lastFocus = document.activeElement;
+  const img = it.foto ? `<div style="position:relative"><img src="${esc(it.foto)}" alt="${esc(it.n)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">${it.stock?'<span style="position:absolute;left:14px;bottom:14px;background:rgba(19,38,58,.7);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">Foto indicativa</span>':''}</div>`
+    : `<div style="width:100%;aspect-ratio:16/7;background:#4F86BE;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:96px;line-height:1">${esc(it.ini)}</div>`;
+  const ing = it.ing.length ? `<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#52677D">Ingredienti</span><div style="display:flex;flex-wrap:wrap;gap:8px">${it.ing.map((g,k)=>`<span class="up" style="background:#EEF4FA;color:#1D4E7E;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500;animation-delay:${0.25+k*0.05}s">${esc(g)}</span>`).join('')}</div></div>` : '';
+  const m = document.getElementById('modal');
+  m.innerHTML = `<div role="dialog" aria-modal="true" aria-label="${esc(it.n)}" style="position:fixed;inset:0;z-index:50;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box"><button type="button" class="fade js-close" aria-label="Chiudi" style="position:absolute;inset:0;border:0;background:rgba(19,38,58,.55);cursor:pointer"></button><span class="burst" aria-hidden="true" style="position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:18px solid #4F86BE;box-sizing:border-box;pointer-events:none"></span><article class="pop" style="position:relative;width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;border-radius:28px;box-shadow:0 30px 80px rgba(19,38,58,.35)">${img}<button type="button" class="js-close" aria-label="Chiudi" style="position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.15)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13263A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><div style="padding:26px 28px 28px;display:flex;flex-direction:column;gap:18px"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2F6AA3">${esc(it.cat)}</span><h2 style="margin:0;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em">${esc(it.n)}</h2></div><span style="flex:0 0 auto;font-weight:800;font-size:20px;color:#fff;background:#2F6AA3;padding:8px 16px;border-radius:999px;white-space:nowrap">€ ${esc(it.p)}</span></div><p style="margin:0;font-size:17px;line-height:1.6;color:#3E5368">${esc(it.desc)}</p>${ing}<div style="background:#FFF7E3;border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:2px"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg><p style="margin:0;font-size:16px;color:#5A4210"><strong>Il consiglio:</strong> ${esc(it.tip)}</p></div><p style="margin:0;font-size:13px;color:#52677D">Allergeni: possono essere presenti, chiedi al personale.</p><a href="tel:+393271431919" style="text-align:center;background:#2F6AA3;color:#fff;text-decoration:none;padding:15px 24px;border-radius:999px;font-weight:600">Prenota e assaggiala · 327 143 1919</a></div></article></div>`;
+  document.body.style.overflow = 'hidden';
+  m.querySelector('article .js-close').focus();
+}
+function closeModal(){ document.getElementById('modal').innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; q = ''; document.getElementById('search').value = ''; render(); });
+document.getElementById('search').addEventListener('input', e => { q = e.target.value; render(); });
+document.getElementById('panel').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) openModal(current[+b.dataset.k]); });
+document.getElementById('modal').addEventListener('click', e => { if (e.target.closest('.js-close')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('modal').innerHTML) closeModal(); });
+render();
+})();
+</script>
+
+</body>
+</html>
